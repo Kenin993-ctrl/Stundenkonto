@@ -1,0 +1,8 @@
+// Diesen Block in Firebase unter Firestore, Rules ergänzen, direkt unter der Zeile
+//   match /databases/{database}/documents {
+// Die vorhandenen Regeln von "Unser Haushalt" bleiben stehen.
+
+    // Stundenkonto: jedes Konto sieht nur die eigenen Einträge
+    match /stundenkonto/{konto}/{sammlung}/{eintrag} {
+      allow read, write: if request.auth != null && request.auth.uid == konto;
+    }
