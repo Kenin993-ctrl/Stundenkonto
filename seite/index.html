@@ -324,7 +324,7 @@ function week(){
     const r=days[k],c=calc(k,r),h=holiday(k);let mid,right='';
     if(r&&works(r.t)&&r.s){
       const s=mins(r.s),e=r.e?s+span(r.s,r.e):active()===k?s+span(r.s,now()):s+20,x=v=>Math.max(0,Math.min(100,(v-300)/10.8)),w=warn(k,r);
-      mid=`<div class="tr"><i style="left:${x(s)}%;width:${Math.max(1,x(e)-x(s))}%"></i></div><span>${esc(r.s)} bis ${r.e?esc(r.e):active()===k?'jetzt':'?'}${r.p?', '+(+r.p)+' Pause':''}</span>`
+      mid=`<div class="tr"><i style="left:${x(s)}%;width:${Math.max(1,x(e)-x(s))}%"></i></div><span>${esc(r.s)} bis ${r.e?esc(r.e):active()===k?'jetzt':'?'}${r.p?', Pause '+(+r.p)+' Min.':''}</span>`
         +(r.t==='halb'||r.o||r.n?`<span class="soft">${[r.t==='halb'?TYPE.halb:'',r.o,r.n].filter(Boolean).map(esc).join(', ')}</span>`:'')+(w.length?`<span class="minus">${esc(w.join(', '))}</span>`:'');
       right=c.open?(active()===k?'läuft':'<span class="minus">Ende fehlt</span>'):hm(c.ist)+`<span class="${cls(c.diff)}">${sg(c.diff)}</span>`;
     }else if(r){mid=esc(TYPE[r.t]||'')+(r.n?`<span class="soft">${esc(r.n)}</span>`:'');right=c.diff?`<span class="minus">${sg(c.diff)}</span>`:''}
